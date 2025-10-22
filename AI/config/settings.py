@@ -8,7 +8,7 @@ class Settings:
     GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
     
     # Model Settings
-    LLM_MODEL = "gemini-2.0-flash-exp"
+    LLM_MODEL = os.getenv("LLM_MODEL", "gemini-2.5-flash")
     EMBEDDING_MODEL = "models/embedding-001"
     
     # Chunking Settings
@@ -19,9 +19,9 @@ class Settings:
     CHROMA_PERSIST_DIR = "./chroma_db"
     COLLECTION_NAME = "umx_documents"
     
-    # API Settings
-    API_HOST = "0.0.0.0"
-    API_PORT = 8000
+    # API Settings - default port changed to 8081 to avoid conflicts with other local services
+    API_HOST = os.getenv("API_HOST", "0.0.0.0")
+    API_PORT = int(os.getenv("API_PORT", 9000))
     
     # Data Directory
     DATA_DIR = "./data"
