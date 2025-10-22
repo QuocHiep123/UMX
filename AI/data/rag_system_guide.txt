@@ -1,0 +1,112 @@
+# Hệ thống RAG (Retrieval-Augmented Generation)
+
+## Giới thiệu
+
+RAG là một kỹ thuật kết hợp giữa retrieval (truy xuất thông tin) và generation (sinh văn bản) để tạo ra các câu trả lời chính xác và có căn cứ từ dữ liệu.
+
+## Các thành phần chính
+
+### 1. Document Loader
+Document Loader có nhiệm vụ đọc và tải các tài liệu từ nhiều nguồn khác nhau như:
+- File văn bản (.txt)
+- File PDF (.pdf)
+- File Word (.docx)
+- File Excel (.xlsx)
+
+### 2. Text Splitter (Chunking)
+Text Splitter chia văn bản thành các đoạn nhỏ hơn (chunks) để:
+- Xử lý hiệu quả hơn
+- Tìm kiếm chính xác hơn
+- Tối ưu embedding
+
+Các tham số quan trọng:
+- Chunk size: 1000 ký tự
+- Chunk overlap: 200 ký tự
+
+### 3. Embedding
+Embedding chuyển đổi văn bản thành vector số để:
+- So sánh độ tương đồng
+- Tìm kiếm ngữ nghĩa
+- Lưu trữ trong vector database
+
+Sử dụng: Google Generative AI Embeddings (models/embedding-001)
+
+### 4. Vector Store
+Vector Store lưu trữ và tìm kiếm embeddings:
+- ChromaDB: Fast, scalable
+- FAISS: Facebook AI Similarity Search
+- Pinecone: Cloud-based
+
+### 5. Retriever
+Retriever tìm kiếm các đoạn văn bản liên quan nhất đến câu hỏi:
+- Top-k retrieval (k=4)
+- Similarity search
+- Hybrid search
+
+### 6. LLM (Large Language Model)
+LLM sinh ra câu trả lời dựa trên context được retrieve:
+- Model: Gemini 2.5 Flash
+- Temperature: 0.7
+- Context-aware
+
+## Quy trình hoạt động
+
+1. **Indexing Phase**:
+   - Load documents
+   - Split into chunks
+   - Create embeddings
+   - Store in vector database
+
+2. **Query Phase**:
+   - Nhận câu hỏi từ user
+   - Embed câu hỏi
+   - Tìm kiếm chunks liên quan
+   - Gửi context + question đến LLM
+   - Trả về câu trả lời
+
+## Ưu điểm của RAG
+
+- **Chính xác**: Trả lời dựa trên dữ liệu thực tế
+- **Cập nhật**: Dễ dàng thêm/xóa documents
+- **Trích nguồn**: Biết thông tin từ đâu
+- **Tiết kiệm**: Không cần fine-tune model
+
+## Ứng dụng thực tế
+
+- Chatbot hỗ trợ khách hàng
+- Hệ thống Q&A nội bộ
+- Tìm kiếm tài liệu thông minh
+- Phân tích và tóm tắt documents
+
+## Best Practices
+
+1. **Chunking Strategy**:
+   - Chunk size phù hợp với domain
+   - Overlap đủ lớn để giữ context
+   - Không chia nhỏ quá mức
+
+2. **Embedding Quality**:
+   - Chọn model phù hợp với ngôn ngữ
+   - Normalize vectors
+   - Cache embeddings
+
+3. **Retrieval Optimization**:
+   - Top-k phù hợp (thường 3-5)
+   - Re-ranking nếu cần
+   - Hybrid search (keyword + semantic)
+
+4. **Prompt Engineering**:
+   - Clear instructions
+   - Context formatting
+   - Error handling
+
+## Metrics đánh giá
+
+- **Relevance**: Độ liên quan của documents retrieved
+- **Accuracy**: Độ chính xác của câu trả lời
+- **Latency**: Thời gian response
+- **Coverage**: Tỷ lệ câu hỏi được trả lời
+
+## Kết luận
+
+RAG là một giải pháp mạnh mẽ để xây dựng hệ thống Q&A thông minh, kết hợp sức mạnh của retrieval và generation để đưa ra câu trả lời chính xác và đáng tin cậy.

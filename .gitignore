@@ -92,3 +92,41 @@ bun.lockb
 # app-example
 
 docs_local/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# AI / ML specific
+chroma_db/
+*.db
+*.sqlite3
+*.h5
+*.pkl
+*.joblib
+models/
+checkpoints/
+logs/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# Data files (be careful with this)
+# AI/data/*
+# !AI/data/.gitkeep

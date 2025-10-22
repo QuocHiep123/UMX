@@ -1,0 +1,223 @@
+# UMX Platform - Thông tin dự án
+
+## Tổng quan dự án
+
+UMX là một nền tảng công nghệ hiện đại được phát triển bởi team haotranhcmus, tích hợp công nghệ AI tiên tiến để cung cấp trải nghiệm người dùng tốt nhất.
+
+## Kiến trúc hệ thống
+
+### Backend
+- Framework: FastAPI (Python)
+- Database: PostgreSQL
+- Authentication: JWT
+- API Documentation: Swagger/OpenAPI
+
+### Frontend
+- Framework: React Native + Expo
+- Language: TypeScript
+- Styling: NativeWind (Tailwind CSS for React Native)
+- State Management: Context API / Redux
+
+### AI Module
+- LLM: Gemini 2.5 Flash
+- Embeddings: Google Generative AI
+- Vector Database: ChromaDB
+- RAG Framework: LangChain
+
+## Tính năng chính
+
+### 1. Authentication System
+- Đăng ký tài khoản
+- Đăng nhập
+- Quên mật khẩu
+- Xác thực 2 yếu tố (2FA)
+
+### 2. AI Assistant
+- Chatbot thông minh
+- Hỏi đáp tài liệu
+- Tìm kiếm ngữ nghĩa
+- Gợi ý tự động
+
+### 3. Document Management
+- Upload documents
+- Indexing tự động
+- Full-text search
+- Version control
+
+### 4. User Dashboard
+- Thống kê hoạt động
+- Lịch sử chat
+- Quản lý tài liệu
+- Cài đặt cá nhân
+
+## Tech Stack
+
+### Frontend
+- React Native 0.74+
+- Expo SDK 51+
+- TypeScript 5.3+
+- NativeWind 4.x
+- React Navigation 6.x
+
+### Backend
+- Python 3.11+
+- FastAPI 0.115+
+- SQLAlchemy 2.x
+- Pydantic V2
+
+### AI/ML
+- LangChain 0.3.27
+- ChromaDB 1.0.16
+- Google Generative AI
+- HuggingFace Transformers
+
+### DevOps
+- Git/GitHub
+- Docker
+- CI/CD (GitHub Actions)
+- Monitoring (Prometheus/Grafana)
+
+## Cấu trúc thư mục
+
+```
+UMX/
+├── frontend/          # React Native app
+│   ├── src/
+│   │   ├── app/      # Screens/Pages
+│   │   ├── components/
+│   │   ├── constants/
+│   │   ├── theme/
+│   │   └── utils/
+│   └── assets/
+├── backend/          # FastAPI server
+│   ├── api/
+│   ├── models/
+│   ├── services/
+│   └── utils/
+└── AI/               # AI/ML module
+    ├── api/          # FastAPI RAG endpoints
+    ├── services/     # Chunking, Embedding, RAG
+    ├── config/
+    └── data/         # Documents
+```
+
+## Quy trình phát triển
+
+### 1. Planning
+- Define requirements
+- Design architecture
+- Create wireframes
+
+### 2. Development
+- Setup environment
+- Implement features
+- Write tests
+- Code review
+
+### 3. Testing
+- Unit tests
+- Integration tests
+- E2E tests
+- Performance tests
+
+### 4. Deployment
+- Build production
+- Deploy to cloud
+- Monitor metrics
+- Handle incidents
+
+## Best Practices
+
+### Code Quality
+- Follow PEP 8 (Python)
+- Follow Airbnb Style Guide (TypeScript)
+- Use ESLint/Pylint
+- 80%+ test coverage
+
+### Git Workflow
+- Feature branches
+- Pull requests
+- Code review required
+- Conventional commits
+
+### Security
+- Environment variables
+- API key rotation
+- Input validation
+- XSS/CSRF protection
+
+## API Endpoints
+
+### Authentication
+```
+POST /api/auth/register
+POST /api/auth/login
+POST /api/auth/logout
+POST /api/auth/refresh
+POST /api/auth/forgot-password
+```
+
+### AI/RAG
+```
+GET  /api/rag/
+POST /api/rag/index
+POST /api/rag/upload
+POST /api/rag/query
+POST /api/rag/query/batch
+GET  /api/rag/search
+```
+
+### Documents
+```
+GET    /api/documents/
+GET    /api/documents/{id}
+POST   /api/documents/
+PUT    /api/documents/{id}
+DELETE /api/documents/{id}
+```
+
+## Team Members
+
+- **Project Manager**: Lead the team
+- **Backend Developer**: Python/FastAPI expert
+- **Frontend Developer**: React Native specialist
+- **AI Engineer**: LangChain/LLM expert
+- **DevOps Engineer**: Infrastructure management
+
+## Contact & Support
+
+- Email: support@umx.com
+- GitHub: https://github.com/haotranhcmus/UMX
+- Documentation: https://docs.umx.com
+
+## Roadmap 2025
+
+### Q1 2025
+- ✅ Setup project structure
+- ✅ Implement authentication
+- ✅ Build AI RAG system
+
+### Q2 2025
+- 🔄 Multi-language support
+- 🔄 Advanced analytics
+- 🔄 Mobile app release
+
+### Q3 2025
+- 📋 API marketplace
+- 📋 Plugin system
+- 📋 Enterprise features
+
+### Q4 2025
+- 📋 AI model fine-tuning
+- 📋 Advanced integrations
+- 📋 Global expansion
+
+## License
+
+MIT License - Free to use and modify
+
+## Version History
+
+- v1.0.0 (Oct 2025) - Initial release
+- v0.9.0 (Sep 2025) - Beta testing
+- v0.8.0 (Aug 2025) - Alpha version
